@@ -12,7 +12,7 @@ Stable dispositional tendencies that modulate how states express as behaviours. 
 - **Dispositional** – a tendency to respond or express in particular ways; not an act
 - **Modulating** – shapes how states convert to behaviour, or adjusts state activation thresholds
 - **Indirectly observable** – inferred from patterns of behaviour across situations; not directly visible in a single act
-- **Social-emotional scope** – must be relevant to interpersonal functioning
+- **Any-counterpart scope** – must affect how someone deals with at least one of self, world, unseen, group or person (replaced "Social-emotional scope" in 0.3.0; see `counterpart_validation.md`)
 
 **Exclusions:** drives (universal), states (transient), behaviours (observable acts), values (consciously held beliefs), cognitive abilities (intelligence, memory – different domain)
 

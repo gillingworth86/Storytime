@@ -1,14 +1,14 @@
 # Layer 4 (Behaviours) – Schema Definition and Validation
 
 ## Layer Definition
-Observable interpersonal expressions. The only layer directly visible to others. The output of all lower layers – drives activating states, modulated by traits, expressing as behaviour. Behaviours are the diagnostic entry point: analysis starts here and traces downward.
+Observable actions directed at a counterpart: self, world, unseen, group or person. The output of all lower layers – drives activating states, modulated by traits, expressing as behaviour. Behaviours are the diagnostic entry point: analysis starts here and traces downward.
 
 ---
 
 ## Validity Criteria
 
-- **Observable** – directly visible to others without inference; the behaviour itself, not what it signals
-- **Interpersonal** – involves at least implicit reference to or impact on others
+- **Observable** – visible to anyone present, or to the reader if nobody is, without inference; the behaviour itself, not what it signals
+- **Directed at a counterpart** – aimed at the self, the world, the unseen, a group or a person (replaced "Interpersonal" in 0.3.0; see `counterpart_validation.md`)
 - **Discrete** – recognisable as a named pattern; not so granular as to be a micro-expression, not so broad as to be a category
 - **Drive-neutral** – the same behaviour can serve different drives in different people (e.g. withdrawing can serve safety or autonomy)
 - **Trait-mediated** – the same state can produce different behaviours depending on trait configuration

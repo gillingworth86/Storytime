@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.2.0",
-    "status": "All layers complete. Inter-layer edges mapped. Integration testing pending.",
+    "version": "0.3.0",
+    "status": "All layers complete. Counterparts and moves added, so behaviour is no longer assumed to be interpersonal. Tests in validation/counterpart_tests.md.",
     "principles": [
       "Parsimony",
       "Orthogonality within layers",
@@ -25,23 +25,51 @@
     "inter_layer_edge_types": {
       "activates": "Drive to State. Sub-types: threat, deprivation, satisfaction, activation, exposure, violation, loss, existential_threat, chronic_violation.",
       "sensitises": "Trait to State. Sub-types: lowers_threshold, raises_threshold, amplifies, dampens.",
-      "expresses_as": "State to Behaviour. Always trait-mediated. trait_condition field specifies the mediating trait configuration.",
+      "expresses_as": "State to Behaviour, or State to Move for any counterpart. Always trait-mediated. trait_condition field specifies the mediating trait configuration. State to Move edges also state their basis: research or judgement.",
       "modulates": "Trait to Behaviour. Sub-types: amplifies, suppresses.",
-      "reinforces": "Behaviour to State. Feedback. Longitudinal mode only.",
+      "reinforces": "Behaviour or Move to State. Feedback. Longitudinal mode only.",
       "shapes": "State to Trait. Feedback. Longitudinal mode only. Requires chronic or repeated activation."
     },
     "node_counts": {
-      "drives": 11,
-      "states": 20,
+      "drives": 12,
+      "states": 24,
       "traits": 18,
-      "behaviours": 21
+      "behaviours": 21,
+      "moves": 6,
+      "counterparts": 5
+    }
+  },
+  "counterparts": {
+    "description": "Who or what is on the other end, judged by how the character treats it. Ask in order and stop at the first yes.",
+    "roles": {
+      "source": "what is putting the pressure on",
+      "target": "what the character directly acts on",
+      "beneficiary": "who it is for, if not themselves"
+    },
+    "nodes": {
+      "self": {"order": 1, "name": "Self", "question": "Does the character know it as part of themselves: mind, body, illness, habits, past or own death?"},
+      "world": {"order": 2, "name": "World", "question": "Is it something the character does not credit with a will or feelings: nature, places, objects, machines, work, information or chance?"},
+      "unseen": {"order": 3, "name": "Unseen", "question": "Does it have a mind to them but cannot be met: God, fate or the dead?"},
+      "group": {"order": 4, "name": "Group", "question": "Is it people acting as a body, through rules, roles or numbers, with no one particular person doing it?"},
+      "person": {"order": 5, "name": "Person", "question": "Is it anyone else, including an animal, ghost or machine they treat as someone?"}
+    }
+  },
+  "moves": {
+    "description": "What the character does about it. Ask in order and stop at the first yes. A move applies to every counterpart unless listed in not_for.",
+    "nodes": {
+      "avoid": {"order": 1, "name": "Avoid", "question": "Are they getting away from it, refusing it or keeping it out of mind?", "traits": ["low RSK", "low EMS", "low VLT", "low RSL", "low ASS", "low CSC", "low SIN", "low WRM", "high AGR"], "not_for": []},
+      "learn": {"order": 2, "name": "Learn", "question": "Are they finding out about it or trying to understand it?", "traits": ["high CRT", "high OPN", "high CTL"], "not_for": []},
+      "hold": {"order": 3, "name": "Hold", "question": "Are they bearing it, waiting or holding back, without trying to bring anything about?", "traits": ["high CSC", "high EMS", "high RSL", "high VLT", "high HUM", "high AGR", "low ASS", "low RSK"], "not_for": []},
+      "adapt": {"order": 4, "name": "Adapt", "question": "Are they changing or submitting themselves to suit it?", "traits": ["high AGR", "high OPN", "high SIN", "high RSL", "high FAI", "low DOM"], "not_for": ["self"]},
+      "join": {"order": 5, "name": "Join", "question": "Are they acting mainly for its good, or to be closer to it?", "traits": ["high WRM", "high EMP", "high SIN", "high EXT", "high VLT", "high AGR"], "not_for": []},
+      "shape": {"order": 6, "name": "Shape", "question": "Are they trying to change, use, make, stop or destroy it, whoever benefits?", "traits": ["high DOM", "high ASS", "high CTL", "high CSC", "high RSK", "high RSL", "high FAI", "low AGR"], "not_for": []}
     }
   },
   "layers": {
     "1": {
       "name": "Drives",
       "description": "Universal, pre-conscious motivational forces. The why behind all behaviour. Context-independent and stable across time.",
-      "validity_criteria": ["Universal", "Motivational", "Stable", "Irreducible", "Pre-conscious", "Social-emotional scope"],
+      "validity_criteria": ["Universal", "Motivational", "Stable", "Irreducible", "Pre-conscious", "Any-counterpart scope"],
       "nodes": {
         "BEL": {"id": "BEL", "name": "Belonging", "description": "The need to be connected to and accepted by others.", "status": "confirmed", "research_support": "strong"},
         "STA": {"id": "STA", "name": "Status", "description": "The need to be regarded as valuable, capable, or superior relative to others.", "status": "confirmed", "research_support": "strong"},
@@ -53,7 +81,8 @@
         "PLA": {"id": "PLA", "name": "Play", "description": "The need to engage with experience in a non-instrumental, exploratory mode.", "status": "confirmed", "research_support": "strong"},
         "NOV": {"id": "NOV", "name": "Novelty", "description": "The need for stimulation, engagement, and new experience.", "status": "provisional", "research_support": "moderate", "flags": ["weakest irreducibility case"]},
         "TRN": {"id": "TRN", "name": "Transcendence", "description": "The need to experience connection to something larger than the self.", "status": "provisional", "research_support": "moderate", "flags": ["universality claim weakest in set"]},
-        "CON": {"id": "CON", "name": "Contribution", "description": "The need to benefit others; prosocial motivation distinct from belonging and meaning.", "status": "confirmed", "research_support": "moderate", "flags": ["closest irreducibility call"]}
+        "CON": {"id": "CON", "name": "Contribution", "description": "The need to benefit others; prosocial motivation distinct from belonging and meaning.", "status": "confirmed", "research_support": "moderate", "flags": ["closest irreducibility call"]},
+        "BOD": {"id": "BOD", "name": "Body", "description": "The need for food, water, rest, warmth and relief from pain.", "status": "provisional", "research_support": "strong", "flags": ["added 0.3.0", "check it stays distinct from SAF"]}
       },
       "edges": {
         "intra_layer": [
@@ -101,7 +130,10 @@
           {"source": "REC", "target": "CON", "relationship": "complementarity", "mechanism": "Contribution is a primary recognition-generating mechanism.", "conditional": false},
           {"source": "PLA", "target": "NOV", "relationship": "complementarity", "mechanism": "Play is the primary mode through which novelty is explored safely.", "conditional": false},
           {"source": "PLA", "target": "TRN", "relationship": "complementarity", "mechanism": "Play at high intensity is a reliable transcendence-generating mechanism.", "conditional": false},
-          {"source": "NOV", "target": "TRN", "relationship": "complementarity", "mechanism": "Intense novel experience is a consistent transcendence trigger.", "conditional": false}
+          {"source": "NOV", "target": "TRN", "relationship": "complementarity", "mechanism": "Intense novel experience is a consistent transcendence trigger.", "conditional": false},
+          {"source": "BOD", "target": "SAF", "relationship": "conditional", "mechanism": "Safety protects the body, but a starving or exhausted person will accept danger to meet the need.", "conditional": true, "condition": "Conflict when the bodily need is urgent; complementarity otherwise"},
+          {"source": "BOD", "target": "MEA", "relationship": "conflict", "mechanism": "Purpose can ask for hunger, pain or exhaustion, as in fasting and sacrifice.", "conditional": false},
+          {"source": "BOD", "target": "CMP", "relationship": "complementarity", "mechanism": "Mastery of practical skills feeds and shelters the body, and exhaustion degrades skill.", "conditional": false}
         ]
       }
     },
@@ -115,7 +147,7 @@
         "GUI": {"id": "GUI", "name": "Guilt", "description": "CON norm violation. Other-focused. Motivates reparative behaviour.", "primary_drives": ["CON", "BEL"], "activation": "violation", "status": "confirmed"},
         "LON": {"id": "LON", "name": "Loneliness", "description": "BEL deprivation (chronic absence). Pushes toward proximity-seeking.", "primary_drives": ["BEL"], "activation": "deprivation", "status": "confirmed"},
         "ANG": {"id": "ANG", "name": "Anger", "description": "AUT violation primary trigger. Pushes toward boundary-assertion or retaliation.", "primary_drives": ["AUT", "SAF"], "activation": "threat", "status": "confirmed"},
-        "GRI": {"id": "GRI", "name": "Grief", "description": "BEL loss perceived as permanent. Pushes toward withdrawal then meaning-making.", "primary_drives": ["BEL"], "activation": "loss", "status": "confirmed"},
+        "GRI": {"id": "GRI", "name": "Grief", "description": "Loss perceived as permanent: of a person, or of a home, ability, freedom or faith. Pushes toward withdrawal then meaning-making.", "primary_drives": ["BEL", "SAF", "CMP", "AUT", "MEA"], "activation": "loss", "status": "confirmed"},
         "CUR": {"id": "CUR", "name": "Curiosity", "description": "NOV + CMP co-activation. Pushes toward exploration and engagement.", "primary_drives": ["NOV", "CMP"], "activation": "activation", "status": "confirmed"},
         "AWE": {"id": "AWE", "name": "Awe", "description": "TRN activation. Pushes toward stillness, narrative, and prosocial behaviour.", "primary_drives": ["TRN", "MEA"], "activation": "activation", "status": "confirmed"},
         "ENV": {"id": "ENV", "name": "Envy", "description": "STA threat via upward social comparison. Ambivalent: can push toward competing or inspiration.", "primary_drives": ["STA"], "activation": "threat", "status": "confirmed"},
@@ -129,7 +161,11 @@
         "PRI": {"id": "PRI", "name": "Pride", "description": "CMP + STA + REC satisfaction. Self-evaluative, achievement-tied. Sustains status and competence-building behaviour.", "primary_drives": ["CMP", "STA", "REC"], "activation": "satisfaction", "status": "confirmed"},
         "DEF": {"id": "DEF", "name": "Defensiveness", "description": "SAF + STA simultaneous threat. Attack on self-concept. Pushes toward deflection, counter-attack, or justification.", "primary_drives": ["SAF", "STA"], "activation": "threat", "status": "confirmed"},
         "DIS": {"id": "DIS", "name": "Disgust", "description": "SAF moral/contamination violation. Rejection/expulsion motivational profile.", "primary_drives": ["SAF", "BEL"], "activation": "violation", "status": "confirmed"},
-        "MOR": {"id": "MOR", "name": "Mortality Salience", "description": "SAF existential threat. Death awareness activation. Pushes toward meaning reinforcement, legacy behaviour, in-group bonding.", "primary_drives": ["SAF", "MEA"], "activation": "existential_threat", "status": "confirmed"}
+        "MOR": {"id": "MOR", "name": "Mortality Salience", "description": "SAF existential threat. Death awareness activation. Pushes toward meaning reinforcement, legacy behaviour, in-group bonding.", "primary_drives": ["SAF", "MEA"], "activation": "existential_threat", "status": "confirmed"},
+        "FUT": {"id": "FUT", "name": "Futility", "description": "The sense that nothing one does makes a difference. Effort drops. Relieved by finding something that can be controlled.", "primary_drives": ["CMP", "AUT", "MEA"], "activation": "deprivation", "status": "provisional", "flags": ["added 0.3.0"]},
+        "REL": {"id": "REL", "name": "Relief", "description": "A threat or ordeal has ended or been narrowly missed. Pushes toward rest, thanks, or thinking about how to avoid it next time.", "primary_drives": ["SAF", "BOD"], "activation": "satisfaction", "status": "provisional", "flags": ["added 0.3.0"]},
+        "CNT": {"id": "CNT", "name": "Contentment", "description": "The present situation feels complete as it is. Pushes toward keeping and enjoying it, and away from change.", "primary_drives": ["SAF", "BEL", "BOD", "MEA"], "activation": "satisfaction", "status": "provisional", "flags": ["added 0.3.0"]},
+        "CRV": {"id": "CRV", "name": "Craving", "description": "An intrusive pull toward something that would satisfy a need, whether or not it is good for them. Pushes toward getting it.", "primary_drives": ["BOD", "PLA"], "activation": "deprivation", "status": "provisional", "flags": ["added 0.3.0"]}
       },
       "edges": {
         "intra_layer": [
@@ -168,14 +204,24 @@
           {"source": "ENV", "target": "LON", "relationship": "co_occurs", "mechanism": "Upward comparison often paired with belonging deprivation"},
           {"source": "AWE", "target": "INS", "relationship": "co_occurs", "mechanism": "TRN + MEA + CON co-activation produces both"},
           {"source": "GUI", "target": "GRI", "relationship": "co_occurs", "mechanism": "Loss of relationship through own action activates both"},
-          {"source": "PRI", "target": "EXC", "relationship": "co_occurs", "mechanism": "Achievement and anticipation of further achievement"}
+          {"source": "PRI", "target": "EXC", "relationship": "co_occurs", "mechanism": "Achievement and anticipation of further achievement"},
+          {"source": "ANX", "target": "FUT", "relationship": "triggers", "mechanism": "Fear that nothing relieves turns into giving up"},
+          {"source": "GRI", "target": "FUT", "relationship": "triggers", "mechanism": "A loss that cannot be undone can make all effort seem pointless"},
+          {"source": "FUT", "target": "CUR", "relationship": "suppresses", "mechanism": "No reason to explore when nothing makes a difference"},
+          {"source": "FUT", "target": "INS", "relationship": "suppresses", "mechanism": "No expected effect, so no pull to act"},
+          {"source": "FUT", "target": "RES", "relationship": "co_occurs", "mechanism": "Lack of control is often blamed on whoever holds it"},
+          {"source": "REL", "target": "ANX", "relationship": "suppresses", "mechanism": "The threat has passed"},
+          {"source": "REL", "target": "CNT", "relationship": "triggers", "mechanism": "Ease after an ordeal can settle into contentment"},
+          {"source": "CNT", "target": "CRV", "relationship": "suppresses", "mechanism": "Nothing seems to be missing"},
+          {"source": "CNT", "target": "BOR", "relationship": "suppresses", "mechanism": "Sameness feels like enough"},
+          {"source": "CRV", "target": "GUI", "relationship": "triggers", "mechanism": "Giving in can break a promise or a rule"}
         ]
       }
     },
     "3": {
       "name": "Traits",
       "description": "Stable dispositional tendencies that modulate how states express as behaviours. Individual-variable, durable across time.",
-      "validity_criteria": ["Stable", "Individual-variable", "Dispositional", "Modulating", "Indirectly observable", "Social-emotional scope"],
+      "validity_criteria": ["Stable", "Individual-variable", "Dispositional", "Modulating", "Indirectly observable", "Any-counterpart scope"],
       "nodes": {
         "CHM": {"id": "CHM", "name": "Charm", "description": "Ability to create positive affect and engagement in others through social interaction.", "status": "confirmed"},
         "SIN": {"id": "SIN", "name": "Sincerity", "description": "Stable tendency toward authentic expression over performed or strategic expression.", "status": "confirmed"},
@@ -226,30 +272,30 @@
     },
     "4": {
       "name": "Behaviours",
-      "description": "Observable interpersonal expressions. The only layer directly visible to others. The diagnostic entry point for analysis.",
-      "validity_criteria": ["Observable", "Interpersonal", "Discrete", "Drive-neutral", "Trait-mediated", "Not a state", "Not a trait"],
+      "description": "Observable actions directed at a counterpart: self, world, unseen, group or person. The diagnostic entry point for analysis. The nodes here are the named patterns used with a person or group; the six moves cover every counterpart.",
+      "validity_criteria": ["Observable", "Directed at a counterpart", "Discrete", "Drive-neutral", "Trait-mediated", "Not a state", "Not a trait"],
       "nodes": {
-        "WIT": {"id": "WIT", "name": "Withdrawing", "description": "Reducing engagement, presence, or responsiveness in social interaction.", "status": "confirmed"},
-        "MIR": {"id": "MIR", "name": "Mirroring", "description": "Reflecting another person's language, affect, posture, or behaviour back to them.", "status": "confirmed"},
-        "DMN": {"id": "DMN", "name": "Dominating", "description": "Asserting control over the direction, pace, or outcome of an interaction.", "status": "confirmed"},
-        "PER": {"id": "PER", "name": "Performing", "description": "Presenting a curated, managed self rather than responding spontaneously.", "status": "confirmed"},
-        "HLP": {"id": "HLP", "name": "Helping/Caregiving", "description": "Actively providing situational assistance, resources, or support to others.", "status": "confirmed"},
-        "CMP": {"id": "CMP", "name": "Competing", "description": "Seeking advantage, primacy, or superiority relative to others in a shared context.", "status": "confirmed"},
-        "COL": {"id": "COL", "name": "Collaborating", "description": "Pursuing shared goals through joint effort and mutual contribution.", "status": "confirmed"},
-        "REA": {"id": "REA", "name": "Seeking Reassurance", "description": "Soliciting validation, confirmation, or comfort from others.", "status": "confirmed"},
-        "CFM": {"id": "CFM", "name": "Conforming", "description": "Aligning behaviour, expressed views, or presentation with group norms.", "status": "confirmed"},
-        "REB": {"id": "REB", "name": "Rebelling", "description": "Opposing, violating, or actively subverting group norms or expectations.", "status": "confirmed"},
-        "VDS": {"id": "VDS", "name": "Vulnerability Disclosure", "description": "Revealing internal states, uncertainties, or perceived weaknesses to others.", "status": "confirmed"},
-        "BND": {"id": "BND", "name": "Boundary-setting", "description": "Asserting limits on others' behaviour toward the self.", "status": "confirmed"},
-        "CHL": {"id": "CHL", "name": "Challenging", "description": "Questioning, opposing, or directly contesting another's position, claim, or behaviour.", "status": "confirmed"},
-        "SIG": {"id": "SIG", "name": "Signalling Status", "description": "Communicating relative rank, capability, or social value through behaviour.", "status": "confirmed"},
-        "NUR": {"id": "NUR", "name": "Nurturing", "description": "Supporting the development, growth, or wellbeing of another over time.", "status": "confirmed"},
-        "DFL": {"id": "DFL", "name": "Deflecting", "description": "Redirecting attention away from the self, a topic, or a feeling.", "status": "confirmed"},
-        "PLC": {"id": "PLC", "name": "Placating", "description": "Appeasing others to reduce conflict or tension, often at own expense.", "status": "confirmed"},
-        "STR": {"id": "STR", "name": "Storytelling", "description": "Using narrative self-presentation to construct meaning, connection, or identity.", "status": "provisional"},
-        "INT": {"id": "INT", "name": "Intimacy-building", "description": "Progressive mutual disclosure and deepening of connection over time.", "status": "confirmed"},
-        "CTB": {"id": "CTB", "name": "Controlling Behaviour", "description": "Restricting, managing, or constraining others' options and behaviour.", "status": "confirmed"},
-        "ATT": {"id": "ATT", "name": "Attention-seeking", "description": "Drawing social focus toward the self.", "status": "confirmed"}
+        "WIT": {"id": "WIT", "name": "Withdrawing", "description": "Reducing engagement, presence, or responsiveness in social interaction.", "status": "confirmed", "move": "avoid", "targets": ["person", "group"]},
+        "MIR": {"id": "MIR", "name": "Mirroring", "description": "Reflecting another person's language, affect, posture, or behaviour back to them.", "status": "confirmed", "move": "adapt", "targets": ["person", "group"]},
+        "DMN": {"id": "DMN", "name": "Dominating", "description": "Asserting control over the direction, pace, or outcome of an interaction.", "status": "confirmed", "move": "shape", "targets": ["person", "group"]},
+        "PER": {"id": "PER", "name": "Performing", "description": "Presenting a curated, managed self rather than responding spontaneously.", "status": "confirmed", "move": "shape", "targets": ["person", "group"]},
+        "HLP": {"id": "HLP", "name": "Helping/Caregiving", "description": "Actively providing situational assistance, resources, or support to others.", "status": "confirmed", "move": "join", "targets": ["person", "group"]},
+        "CMP": {"id": "CMP", "name": "Competing", "description": "Seeking advantage, primacy, or superiority relative to others in a shared context.", "status": "confirmed", "move": "shape", "targets": ["person", "group"]},
+        "COL": {"id": "COL", "name": "Collaborating", "description": "Pursuing shared goals through joint effort and mutual contribution.", "status": "confirmed", "move": "join", "targets": ["person", "group"]},
+        "REA": {"id": "REA", "name": "Seeking Reassurance", "description": "Soliciting validation, confirmation, or comfort from others.", "status": "confirmed", "move": "shape", "targets": ["person", "group"]},
+        "CFM": {"id": "CFM", "name": "Conforming", "description": "Aligning behaviour, expressed views, or presentation with group norms.", "status": "confirmed", "move": "adapt", "targets": ["group"]},
+        "REB": {"id": "REB", "name": "Rebelling", "description": "Opposing, violating, or actively subverting group norms or expectations.", "status": "confirmed", "move": "shape", "targets": ["group"]},
+        "VDS": {"id": "VDS", "name": "Vulnerability Disclosure", "description": "Revealing internal states, uncertainties, or perceived weaknesses to others.", "status": "confirmed", "move": "join", "targets": ["person", "group"]},
+        "BND": {"id": "BND", "name": "Boundary-setting", "description": "Asserting limits on others' behaviour toward the self.", "status": "confirmed", "move": "shape", "targets": ["person", "group"]},
+        "CHL": {"id": "CHL", "name": "Challenging", "description": "Questioning, opposing, or directly contesting another's position, claim, or behaviour.", "status": "confirmed", "move": "shape", "targets": ["person", "group"]},
+        "SIG": {"id": "SIG", "name": "Signalling Status", "description": "Communicating relative rank, capability, or social value through behaviour.", "status": "confirmed", "move": "shape", "targets": ["person", "group"]},
+        "NUR": {"id": "NUR", "name": "Nurturing", "description": "Supporting the development, growth, or wellbeing of another over time.", "status": "confirmed", "move": "join", "targets": ["person"]},
+        "DFL": {"id": "DFL", "name": "Deflecting", "description": "Redirecting attention away from the self, a topic, or a feeling.", "status": "confirmed", "move": "avoid", "targets": ["person", "group"]},
+        "PLC": {"id": "PLC", "name": "Placating", "description": "Appeasing others to reduce conflict or tension, often at own expense.", "status": "confirmed", "move": "adapt", "targets": ["person", "group"]},
+        "STR": {"id": "STR", "name": "Storytelling", "description": "Using narrative self-presentation to construct meaning, connection, or identity.", "status": "provisional", "move": "join", "targets": ["person", "group"]},
+        "INT": {"id": "INT", "name": "Intimacy-building", "description": "Progressive mutual disclosure and deepening of connection over time.", "status": "confirmed", "move": "join", "targets": ["person"]},
+        "CTB": {"id": "CTB", "name": "Controlling Behaviour", "description": "Restricting, managing, or constraining others' options and behaviour.", "status": "confirmed", "move": "shape", "targets": ["person", "group"]},
+        "ATT": {"id": "ATT", "name": "Attention-seeking", "description": "Drawing social focus toward the self.", "status": "confirmed", "move": "shape", "targets": ["person", "group"]}
       },
       "edges": {
         "intra_layer": [
@@ -320,7 +366,25 @@
       {"drive": "TRN", "state": "FLO", "sub_type": "activation", "notes": "partial"},
       {"drive": "CON", "state": "GUI", "sub_type": "violation"},
       {"drive": "CON", "state": "INS", "sub_type": "activation"},
-      {"drive": "CON", "state": "PRI", "sub_type": "satisfaction", "notes": "partial"}
+      {"drive": "CON", "state": "PRI", "sub_type": "satisfaction", "notes": "partial"},
+      {"drive": "SAF", "state": "GRI", "sub_type": "loss"},
+      {"drive": "CMP", "state": "GRI", "sub_type": "loss"},
+      {"drive": "AUT", "state": "GRI", "sub_type": "loss"},
+      {"drive": "MEA", "state": "GRI", "sub_type": "loss"},
+      {"drive": "CMP", "state": "FUT", "sub_type": "deprivation"},
+      {"drive": "AUT", "state": "FUT", "sub_type": "deprivation"},
+      {"drive": "MEA", "state": "FUT", "sub_type": "deprivation"},
+      {"drive": "SAF", "state": "REL", "sub_type": "satisfaction"},
+      {"drive": "BOD", "state": "REL", "sub_type": "satisfaction"},
+      {"drive": "SAF", "state": "CNT", "sub_type": "satisfaction"},
+      {"drive": "BEL", "state": "CNT", "sub_type": "satisfaction"},
+      {"drive": "BOD", "state": "CNT", "sub_type": "satisfaction"},
+      {"drive": "MEA", "state": "CNT", "sub_type": "satisfaction"},
+      {"drive": "BOD", "state": "CRV", "sub_type": "deprivation"},
+      {"drive": "PLA", "state": "CRV", "sub_type": "deprivation"},
+      {"drive": "BOD", "state": "ANX", "sub_type": "threat"},
+      {"drive": "BOD", "state": "MOR", "sub_type": "existential_threat"},
+      {"drive": "BOD", "state": "FUT", "sub_type": "deprivation"}
     ],
     "trait_to_state": [
       {"trait": "EMS", "state": "ANX", "sub_type": "lowers_threshold", "direction": "low trait value"},
@@ -341,7 +405,11 @@
       {"trait": "OPN", "state": "CUR", "sub_type": "lowers_threshold", "direction": "high trait value"},
       {"trait": "OPN", "state": "BOR", "sub_type": "raises_threshold", "direction": "high trait value"},
       {"trait": "CSC", "state": "GUI", "sub_type": "amplifies", "direction": "high trait value"},
-      {"trait": "CRT", "state": "CUR", "sub_type": "lowers_threshold", "direction": "high trait value"}
+      {"trait": "CRT", "state": "CUR", "sub_type": "lowers_threshold", "direction": "high trait value"},
+      {"trait": "RSL", "state": "FUT", "sub_type": "raises_threshold", "direction": "high trait value"},
+      {"trait": "EMS", "state": "FUT", "sub_type": "lowers_threshold", "direction": "low trait value"},
+      {"trait": "CSC", "state": "CRV", "sub_type": "raises_threshold", "direction": "high trait value"},
+      {"trait": "OPN", "state": "CNT", "sub_type": "raises_threshold", "direction": "high trait value"}
     ],
     "state_to_behaviour": [
       {"state": "ANX", "behaviour": "PLC", "trait_condition": "high AGR"},
@@ -419,6 +487,112 @@
       {"state": "EXC", "behaviour": "ATT", "trait_condition": "high EXT + low SIN"},
       {"state": "INS", "behaviour": "CMP", "trait_condition": "high DOM (channelled ambition)"}
     ],
+    "state_to_move": [
+      {"state": "ANX", "move": "avoid", "trait_condition": "low RSK or low EMS or low VLT", "toward": "get out of reach of the threat", "basis": "research", "reference": "Frijda & Parrott 2011, as cited in Front. Psychol. 2014, PMC4040919"},
+      {"state": "ANX", "move": "learn", "trait_condition": "high CRT or high CTL", "toward": "find out what the threat is", "basis": "judgement"},
+      {"state": "ANX", "move": "hold", "trait_condition": "high EMS or low ASS", "toward": "stay still and wait for it to pass", "basis": "judgement"},
+      {"state": "ANX", "move": "adapt", "trait_condition": "high AGR or low DOM", "toward": "give the threat what it wants", "basis": "judgement"},
+      {"state": "ANX", "move": "shape", "trait_condition": "high CTL or high DOM or high CSC", "toward": "get control of the threat", "basis": "judgement"},
+      {"state": "SHA", "move": "avoid", "trait_condition": "low VLT or low RSL", "toward": "hide the fault", "basis": "judgement"},
+      {"state": "SHA", "move": "learn", "trait_condition": "high OPN or high CRT", "toward": "look at what they did wrong", "basis": "judgement"},
+      {"state": "SHA", "move": "hold", "trait_condition": "low ASS", "toward": "take it in silence", "basis": "judgement"},
+      {"state": "SHA", "move": "adapt", "trait_condition": "high AGR or high SIN", "toward": "change to become acceptable", "basis": "judgement"},
+      {"state": "SHA", "move": "join", "trait_condition": "high SIN + high VLT", "toward": "be seen as they are", "basis": "judgement"},
+      {"state": "SHA", "move": "shape", "trait_condition": "high DOM or low AGR", "toward": "turn shame into attack or proof", "basis": "judgement"},
+      {"state": "GUI", "move": "avoid", "trait_condition": "low CSC or low SIN", "toward": "not think about the harm", "basis": "judgement"},
+      {"state": "GUI", "move": "hold", "trait_condition": "low ASS", "toward": "carry it without speaking", "basis": "judgement"},
+      {"state": "GUI", "move": "adapt", "trait_condition": "high SIN or high FAI", "toward": "own up and accept the cost", "basis": "judgement"},
+      {"state": "GUI", "move": "join", "trait_condition": "high EMP or high WRM", "toward": "make it up to whoever was hurt", "basis": "judgement"},
+      {"state": "GUI", "move": "shape", "trait_condition": "high CSC or high FAI", "toward": "put right what was damaged", "basis": "judgement"},
+      {"state": "LON", "move": "avoid", "trait_condition": "low VLT or low WRM", "toward": "stop wanting company", "basis": "judgement"},
+      {"state": "LON", "move": "learn", "trait_condition": "high CRT or high OPN", "toward": "look for signs of others", "basis": "judgement"},
+      {"state": "LON", "move": "hold", "trait_condition": "high RSL or high EMS", "toward": "live with being alone", "basis": "judgement"},
+      {"state": "LON", "move": "adapt", "trait_condition": "high AGR", "toward": "become whatever gets them accepted", "basis": "judgement"},
+      {"state": "LON", "move": "join", "trait_condition": "high WRM or high EXT or high VLT", "toward": "reach for company, even a thing or a memory", "basis": "judgement"},
+      {"state": "LON", "move": "shape", "trait_condition": "high ASS or high CSC", "toward": "make or find company", "basis": "judgement"},
+      {"state": "ANG", "move": "avoid", "trait_condition": "high AGR or low ASS", "toward": "leave before it comes out", "basis": "judgement"},
+      {"state": "ANG", "move": "hold", "trait_condition": "high EMS or high CSC", "toward": "hold it in", "basis": "judgement"},
+      {"state": "ANG", "move": "shape", "trait_condition": "high DOM or high ASS or low AGR", "toward": "go at the obstacle", "basis": "research", "reference": "Frijda & Parrott 2011, as cited in Front. Psychol. 2014, PMC4040919"},
+      {"state": "GRI", "move": "avoid", "trait_condition": "low VLT or low RSL", "toward": "keep the loss out of mind", "basis": "judgement"},
+      {"state": "GRI", "move": "learn", "trait_condition": "high OPN or high CRT", "toward": "make sense of the loss", "basis": "judgement"},
+      {"state": "GRI", "move": "hold", "trait_condition": "trait_invariant", "toward": "bear the first shock", "basis": "judgement"},
+      {"state": "GRI", "move": "adapt", "trait_condition": "high RSL or high SIN", "toward": "accept that it is gone", "basis": "judgement"},
+      {"state": "GRI", "move": "join", "trait_condition": "high WRM or high SIN", "toward": "honour what was lost", "basis": "judgement"},
+      {"state": "GRI", "move": "shape", "trait_condition": "high DOM or low AGR", "toward": "fight the loss or avenge it", "basis": "judgement"},
+      {"state": "CUR", "move": "learn", "trait_condition": "trait_invariant", "toward": "find out", "basis": "judgement"},
+      {"state": "CUR", "move": "join", "trait_condition": "high WRM or high EXT", "toward": "get to know it", "basis": "judgement"},
+      {"state": "CUR", "move": "shape", "trait_condition": "high RSK or high CSC", "toward": "try it and build on it", "basis": "judgement"},
+      {"state": "AWE", "move": "learn", "trait_condition": "high CRT or high OPN", "toward": "understand it", "basis": "judgement"},
+      {"state": "AWE", "move": "hold", "trait_condition": "trait_invariant", "toward": "stop and take it in", "basis": "judgement"},
+      {"state": "AWE", "move": "adapt", "trait_condition": "high AGR or low DOM or high SIN", "toward": "submit to it", "basis": "research", "reference": "Frijda & Parrott 2011, as cited in Front. Psychol. 2014, PMC4040919"},
+      {"state": "AWE", "move": "join", "trait_condition": "high WRM or high SIN", "toward": "devote themselves to it", "basis": "judgement"},
+      {"state": "ENV", "move": "avoid", "trait_condition": "low RSL or low ASS", "toward": "stay away from the comparison", "basis": "judgement"},
+      {"state": "ENV", "move": "learn", "trait_condition": "high OPN or high CRT", "toward": "work out how it was done", "basis": "judgement"},
+      {"state": "ENV", "move": "adapt", "trait_condition": "high OPN", "toward": "remake themselves in that image", "basis": "judgement"},
+      {"state": "ENV", "move": "shape", "trait_condition": "high DOM or low AGR", "toward": "outdo it, take it or spoil it", "basis": "judgement"},
+      {"state": "JEA", "move": "avoid", "trait_condition": "low ASS or low VLT", "toward": "leave before being left", "basis": "judgement"},
+      {"state": "JEA", "move": "learn", "trait_condition": "high CTL or high CRT", "toward": "watch for proof", "basis": "judgement"},
+      {"state": "JEA", "move": "hold", "trait_condition": "high EMS or low ASS", "toward": "say nothing", "basis": "judgement"},
+      {"state": "JEA", "move": "join", "trait_condition": "high WRM or high VLT", "toward": "hold them closer", "basis": "judgement"},
+      {"state": "JEA", "move": "shape", "trait_condition": "high CTL or high DOM", "toward": "remove the rival or limit the choice", "basis": "judgement"},
+      {"state": "FLO", "move": "learn", "trait_condition": "high CRT or high OPN", "toward": "go deeper", "basis": "judgement"},
+      {"state": "FLO", "move": "join", "trait_condition": "high WRM or high AGR", "toward": "do it with or for others", "basis": "judgement"},
+      {"state": "FLO", "move": "shape", "trait_condition": "trait_invariant", "toward": "keep working at it", "basis": "judgement"},
+      {"state": "BOR", "move": "avoid", "trait_condition": "low CSC or low WRM", "toward": "walk away from what they have", "basis": "judgement"},
+      {"state": "BOR", "move": "learn", "trait_condition": "high CRT or high OPN", "toward": "look for something new", "basis": "judgement"},
+      {"state": "BOR", "move": "hold", "trait_condition": "high CSC or high AGR", "toward": "put up with it", "basis": "judgement"},
+      {"state": "BOR", "move": "shape", "trait_condition": "high RSK or low AGR", "toward": "stir things up", "basis": "judgement"},
+      {"state": "EXC", "move": "learn", "trait_condition": "high CRT or high OPN", "toward": "find out more", "basis": "judgement"},
+      {"state": "EXC", "move": "hold", "trait_condition": "low RSK", "toward": "hold back in case it goes wrong", "basis": "judgement"},
+      {"state": "EXC", "move": "join", "trait_condition": "high EXT or high WRM", "toward": "share it", "basis": "judgement"},
+      {"state": "EXC", "move": "shape", "trait_condition": "high RSK or high ASS", "toward": "go after it", "basis": "judgement"},
+      {"state": "VUL", "move": "avoid", "trait_condition": "low VLT or low RSK", "toward": "cover up", "basis": "judgement"},
+      {"state": "VUL", "move": "hold", "trait_condition": "high VLT or high HUM", "toward": "stay exposed", "basis": "judgement"},
+      {"state": "VUL", "move": "adapt", "trait_condition": "high AGR or low DOM", "toward": "rely on someone stronger", "basis": "judgement"},
+      {"state": "VUL", "move": "join", "trait_condition": "high SIN + high VLT", "toward": "let someone in", "basis": "judgement"},
+      {"state": "VUL", "move": "shape", "trait_condition": "high CTL or high CSC", "toward": "build protection", "basis": "judgement"},
+      {"state": "RES", "move": "avoid", "trait_condition": "low ASS or low WRM", "toward": "cut them off quietly", "basis": "judgement"},
+      {"state": "RES", "move": "hold", "trait_condition": "high AGR or low ASS", "toward": "go on bearing it", "basis": "judgement"},
+      {"state": "RES", "move": "shape", "trait_condition": "high FAI or low AGR or high ASS", "toward": "resist or get even", "basis": "judgement"},
+      {"state": "INS", "move": "learn", "trait_condition": "high CRT or high OPN", "toward": "study it", "basis": "judgement"},
+      {"state": "INS", "move": "adapt", "trait_condition": "high OPN or high SIN", "toward": "live differently", "basis": "judgement"},
+      {"state": "INS", "move": "join", "trait_condition": "high EMP or high WRM", "toward": "do good by it", "basis": "judgement"},
+      {"state": "INS", "move": "shape", "trait_condition": "high CSC or high DOM or high RSK", "toward": "make something", "basis": "judgement"},
+      {"state": "PRI", "move": "hold", "trait_condition": "low RSK", "toward": "rest on it", "basis": "judgement"},
+      {"state": "PRI", "move": "join", "trait_condition": "high EMP or high WRM", "toward": "pass it on", "basis": "judgement"},
+      {"state": "PRI", "move": "shape", "trait_condition": "high DOM or high CSC or high RSK", "toward": "aim higher", "basis": "judgement"},
+      {"state": "DEF", "move": "avoid", "trait_condition": "high AGR or low VLT", "toward": "dodge the attack", "basis": "judgement"},
+      {"state": "DEF", "move": "hold", "trait_condition": "high EMS or high VLT", "toward": "not rise to it", "basis": "judgement"},
+      {"state": "DEF", "move": "shape", "trait_condition": "high DOM or high ASS", "toward": "hit back or justify", "basis": "judgement"},
+      {"state": "DIS", "move": "avoid", "trait_condition": "trait_invariant", "toward": "get it away from them", "basis": "research", "reference": "Fallon, Rozin & Pliner 1984, PMID 6723447 (food rejection)"},
+      {"state": "DIS", "move": "learn", "trait_condition": "high CRT", "toward": "look closer all the same", "basis": "judgement"},
+      {"state": "DIS", "move": "hold", "trait_condition": "high EMS or high CSC", "toward": "keep it to themselves", "basis": "judgement"},
+      {"state": "DIS", "move": "shape", "trait_condition": "high FAI or high DOM", "toward": "stamp it out", "basis": "judgement"},
+      {"state": "MOR", "move": "avoid", "trait_condition": "low VLT or low EMS", "toward": "not think about death", "basis": "judgement"},
+      {"state": "MOR", "move": "learn", "trait_condition": "high OPN or high CRT", "toward": "look for what it means", "basis": "judgement"},
+      {"state": "MOR", "move": "hold", "trait_condition": "high EMS or high VLT", "toward": "face it quietly", "basis": "judgement"},
+      {"state": "MOR", "move": "adapt", "trait_condition": "high SIN or high AGR", "toward": "repent or change how they live", "basis": "judgement"},
+      {"state": "MOR", "move": "join", "trait_condition": "high WRM or high EMP or high SIN", "toward": "be close to what matters", "basis": "judgement"},
+      {"state": "MOR", "move": "shape", "trait_condition": "high CTL or high CSC or high DOM", "toward": "fight death or leave something behind", "basis": "judgement"},
+      {"state": "FUT", "move": "avoid", "trait_condition": "low RSL or low CSC", "toward": "walk away or go numb", "basis": "judgement"},
+      {"state": "FUT", "move": "learn", "trait_condition": "high CRT", "toward": "look for the one thing they can change", "basis": "judgement"},
+      {"state": "FUT", "move": "hold", "trait_condition": "trait_invariant", "toward": "stop trying", "basis": "research", "reference": "Maier & Seligman 2016, PMID 27337390"},
+      {"state": "FUT", "move": "adapt", "trait_condition": "high OPN or high AGR", "toward": "make peace with it", "basis": "judgement"},
+      {"state": "FUT", "move": "shape", "trait_condition": "high RSL or low AGR", "toward": "defy it anyway", "basis": "judgement"},
+      {"state": "REL", "move": "avoid", "trait_condition": "low CSC", "toward": "drop the promises made in fear", "basis": "judgement"},
+      {"state": "REL", "move": "learn", "trait_condition": "high OPN or high CRT", "toward": "work out how to avoid it next time", "basis": "research", "reference": "Sweeny & Vohs 2012, PMID 22477104"},
+      {"state": "REL", "move": "hold", "trait_condition": "trait_invariant", "toward": "stop and rest", "basis": "judgement"},
+      {"state": "REL", "move": "join", "trait_condition": "high WRM or high SIN", "toward": "give thanks", "basis": "judgement"},
+      {"state": "REL", "move": "shape", "trait_condition": "high CSC or high RSK", "toward": "get moving again", "basis": "judgement"},
+      {"state": "CNT", "move": "avoid", "trait_condition": "low RSK", "toward": "turn down a change", "basis": "judgement"},
+      {"state": "CNT", "move": "hold", "trait_condition": "trait_invariant", "toward": "leave things as they are", "basis": "judgement"},
+      {"state": "CNT", "move": "join", "trait_condition": "high WRM or high EXT", "toward": "enjoy and share it", "basis": "judgement"},
+      {"state": "CNT", "move": "shape", "trait_condition": "high CSC", "toward": "look after and improve it", "basis": "judgement"},
+      {"state": "CRV", "move": "avoid", "trait_condition": "low RSK", "toward": "keep out of its reach", "basis": "judgement"},
+      {"state": "CRV", "move": "hold", "trait_condition": "high CSC or high EMS", "toward": "go without", "basis": "judgement"},
+      {"state": "CRV", "move": "adapt", "trait_condition": "low DOM", "toward": "give in to it", "basis": "judgement"},
+      {"state": "CRV", "move": "shape", "trait_condition": "high RSK or high DOM or low AGR", "toward": "go and get it", "basis": "judgement"}
+    ],
     "trait_to_behaviour_modulation": [
       {"trait": "CHM", "behaviour": "MIR", "effect": "amplifies"},
       {"trait": "CHM", "behaviour": "PER", "effect": "amplifies"},
@@ -460,6 +634,16 @@
       {"behaviour": "CHL", "state": "PRI", "effect": "generates", "mode": "longitudinal", "condition": "successful"},
       {"behaviour": "CFM", "state": "RES", "effect": "generates", "mode": "longitudinal", "mechanism": "Habitual self-suppression activates autonomy violation"}
     ],
+    "feedback_move_to_state": [
+      {"move": "shape", "state": "FUT", "effect": "suppresses", "condition": "it works", "mode": "longitudinal", "basis": "research", "mechanism": "Finding that they can control something overrides the default of giving up", "reference": "Maier & Seligman 2016, PMID 27337390"},
+      {"move": "hold", "state": "FUT", "effect": "generates", "condition": "the hardship is long and they have no control", "mode": "longitudinal", "basis": "research", "mechanism": "Passivity is the default response to prolonged hardship", "reference": "Maier & Seligman 2016, PMID 27337390"},
+      {"move": "shape", "state": "FUT", "effect": "generates", "condition": "it fails again and again", "mode": "longitudinal", "basis": "judgement", "mechanism": "Repeated failure removes the evidence that effort works"},
+      {"move": "shape", "state": "PRI", "effect": "generates", "condition": "it works", "mode": "longitudinal", "basis": "judgement", "mechanism": "Success without an audience still satisfies competence"},
+      {"move": "learn", "state": "ANX", "effect": "suppresses", "condition": "the threat is understood", "mode": "longitudinal", "basis": "judgement", "mechanism": "A known threat is easier to plan for"},
+      {"move": "avoid", "state": "ANX", "effect": "reinforces", "condition": "repeated", "mode": "longitudinal", "basis": "judgement", "mechanism": "The threat is never tested, so it stays frightening"},
+      {"move": "join", "state": "LON", "effect": "suppresses", "condition": "repeated", "mode": "longitudinal", "basis": "judgement", "mechanism": "Care for an animal, place or memory partly stands in for company"},
+      {"move": "adapt", "state": "RES", "effect": "generates", "condition": "it was never freely chosen", "mode": "longitudinal", "basis": "judgement", "mechanism": "Giving way again and again denies autonomy"}
+    ],
     "feedback_state_to_trait": [
       {"state": "ANX", "trait": "EMS", "effect": "lowers", "mode": "longitudinal", "condition": "chronic"},
       {"state": "ANX", "trait": "RSK", "effect": "lowers", "mode": "longitudinal", "condition": "chronic"},
@@ -473,7 +657,9 @@
       {"state": "RES", "trait": "AGR", "effect": "lowers", "mode": "longitudinal", "condition": "chronic"},
       {"state": "GUI", "trait": "EMP", "effect": "raises", "mode": "longitudinal", "condition": "repeated + resolved"},
       {"state": "LON", "trait": "WRM", "effect": "lowers", "mode": "longitudinal", "condition": "chronic"},
-      {"state": "VUL", "trait": "VLT", "effect": "raises", "mode": "longitudinal", "condition": "repeatedly accepted"}
+      {"state": "VUL", "trait": "VLT", "effect": "raises", "mode": "longitudinal", "condition": "repeatedly accepted"},
+      {"state": "FUT", "trait": "RSL", "effect": "lowers", "mode": "longitudinal", "condition": "chronic"},
+      {"state": "CRV", "trait": "CSC", "effect": "lowers", "mode": "longitudinal", "condition": "chronic, when given in to"}
     ]
   },
   "discard_register": [
@@ -485,12 +671,15 @@
     {"candidate": "Humiliation", "discarded_from": "Layer 2", "reason": "Derivable from Shame + public context", "destination": "Context note only"},
     {"candidate": "Contempt", "discarded_from": "Layer 2", "reason": "Primarily a behavioural expression", "destination": "Layer 4 expression pathway of DIS"},
     {"candidate": "Elation", "discarded_from": "Layer 2", "reason": "Composite of Pride + Excitement", "destination": "None - emergent"},
-    {"candidate": "Satisfaction", "discarded_from": "Layer 2", "reason": "Baseline condition not a distinct state", "destination": "None"},
+    {"candidate": "Satisfaction", "discarded_from": "Layer 2", "reason": "Baseline condition not a distinct state. Reviewed in 0.3.0: Contentment added as a separate state because it has its own pull, toward keeping things as they are", "destination": "None"},
     {"candidate": "Justice-orientation", "discarded_from": "Layer 3", "reason": "Redundant with fairness-orientation", "destination": "Merged into FAI"},
     {"candidate": "Narcissistic tendency", "discarded_from": "Layer 3", "reason": "Drive configuration not a trait", "destination": "Integration testing flag"},
     {"candidate": "Perfectionism", "discarded_from": "Layer 3", "reason": "Derivable from CSC + CMP drive sensitivity", "destination": "Integration testing flag"},
     {"candidate": "Flirting", "discarded_from": "Layer 4", "reason": "Too contextually specific", "destination": "Emergent from MIR + SIG + VDS in romantic context"},
-    {"candidate": "Active listening", "discarded_from": "Layer 4", "reason": "Insufficient distinctiveness", "destination": "None"}
+    {"candidate": "Active listening", "discarded_from": "Layer 4", "reason": "Insufficient distinctiveness", "destination": "None"},
+    {"candidate": "Despair", "discarded_from": "Layer 2", "reason": "Derivable from Futility with Grief or Anxiety", "destination": "Layer 2: States", "placed_as": "FUT"},
+    {"candidate": "Technology", "discarded_from": "Counterparts", "reason": "A machine is World, or Person if treated as someone", "destination": "None"},
+    {"candidate": "Chance", "discarded_from": "Counterparts", "reason": "Chance without a will is World; chance with one is fate, which is Unseen", "destination": "None"}
   ],
   "integration_testing_flags": [
     "REC (Recognition) - mechanistically distinct but least empirically robust drive node",
@@ -503,6 +692,10 @@
     "STR (Storytelling behaviour) - provisional; sits close to Performing",
     "Narcissistic tendency - test as drive configuration: high STA + high REC + low EMP",
     "Perfectionism - test as trait combination: high CSC + CMP threat sensitivity",
-    "Power/Influence - monitor whether STA node is sufficient or requires separate treatment"
+    "Power/Influence - monitor whether STA node is sufficient or requires separate treatment",
+    "BOD (Body) - provisional; check it stays distinct from SAF",
+    "FUT, REL, CNT, CRV - provisional states added in 0.3.0",
+    "State to Move edges - most are judgement, not research; the basis field says which",
+    "Group as a counterpart - lightly tested"
   ]
 }

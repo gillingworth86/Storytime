@@ -1,5 +1,7 @@
 import json
+import re
 import sys
+from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 
 GRAPH_FILE = Path(__file__).parent.parent / "graph" / "graph.json"
@@ -17,6 +19,9 @@ VALID_INTER_TYPES = {"activates", "sensitises", "expresses_as", "modulates", "re
 VALID_ACTIVATE_SUBTYPES = {"threat", "deprivation", "satisfaction", "activation", "exposure", "violation", "loss", "existential_threat", "chronic_violation"}
 VALID_SENSITISE_SUBTYPES = {"lowers_threshold", "raises_threshold", "amplifies", "dampens"}
 VALID_MODULATE_EFFECTS = {"amplifies", "suppresses"}
+VALID_BASIS = {"research", "judgement"}
+VALID_MOVE_EFFECTS = {"generates", "reinforces", "suppresses"}
+CONDITION_TERM = re.compile(r"^(high|low) ([A-Z]{3})$")
 
 
 def load_graph(path):
@@ -176,6 +181,143 @@ def validate_inter_layer_edges(graph, all_node_ids):
     return errors
 
 
+def condition_terms(condition):
+    """Split 'high A + low B or high C' into its terms. Text in brackets is a note."""
+    text = re.sub(r"\(.*?\)", "", condition).strip()
+    if text == "trait_invariant":
+        return []
+    return [term.strip() for option in text.split(" or ") for term in option.split(" + ")]
+
+
+def validate_ordered_nodes(section, label):
+    errors = []
+    nodes = section.get("nodes", {})
+    if not nodes:
+        errors.append(f"[{label}] No nodes defined")
+    for node_id, node in nodes.items():
+        for field in ("name", "question"):
+            if not node.get(field):
+                errors.append(f"[{label}/{node_id}] Missing '{field}'")
+    if sorted(n.get("order", 0) for n in nodes.values()) != list(range(1, len(nodes) + 1)):
+        errors.append(f"[{label}] 'order' must run from 1 to {len(nodes)} with no repeats")
+    return errors
+
+
+def validate_counterparts(graph, all_node_ids):
+    """Every behaviour is aimed at something, and every state has a route that needs no other person."""
+    errors = []
+    counterparts = graph.get("counterparts", {}).get("nodes", {})
+    moves = graph.get("moves", {}).get("nodes", {})
+    inter = graph.get("inter_layer_edges", {})
+    states = all_node_ids.get("2", set())
+    traits = all_node_ids.get("3", set())
+
+    errors.extend(validate_ordered_nodes(graph.get("counterparts", {}), "Counterparts"))
+    errors.extend(validate_ordered_nodes(graph.get("moves", {}), "Moves"))
+
+    for move_id, move in moves.items():
+        for target in move.get("not_for", []):
+            if target not in counterparts:
+                errors.append(f"[Moves/{move_id}] Unknown counterpart '{target}' in not_for")
+        for term in move.get("traits", []):
+            match = CONDITION_TERM.match(term)
+            if not match or match.group(2) not in traits:
+                errors.append(f"[Moves/{move_id}] Invalid trait '{term}'")
+
+    for node_id, node in graph["layers"]["4"]["nodes"].items():
+        if node.get("move") not in moves:
+            errors.append(f"[L4/{node_id}] Missing or unknown move '{node.get('move')}'")
+        if not node.get("targets"):
+            errors.append(f"[L4/{node_id}] Missing 'targets'")
+        for target in node.get("targets", []):
+            if target not in counterparts:
+                errors.append(f"[L4/{node_id}] Unknown counterpart '{target}'")
+            elif target in moves.get(node.get("move"), {}).get("not_for", []):
+                errors.append(f"[L4/{node_id}] Move '{node['move']}' does not apply to '{target}'")
+
+    seen = set()
+    for i, edge in enumerate(inter.get("state_to_move", [])):
+        prefix = f"[Inter/StateMove{i}]"
+        state, move = edge.get("state"), edge.get("move")
+        if state not in states:
+            errors.append(f"{prefix} State '{state}' not in Layer 2")
+        if move not in moves:
+            errors.append(f"{prefix} Unknown move '{move}'")
+        if (state, move) in seen:
+            errors.append(f"{prefix} Duplicate edge '{state}' to '{move}'")
+        seen.add((state, move))
+        if not edge.get("trait_condition"):
+            errors.append(f"{prefix} Missing 'trait_condition'")
+        for term in condition_terms(edge.get("trait_condition", "")):
+            if term not in moves.get(move, {}).get("traits", []):
+                errors.append(f"{prefix} '{term}' is not a trait that suits '{move}'")
+        if edge.get("basis") not in VALID_BASIS:
+            errors.append(f"{prefix} Invalid basis '{edge.get('basis')}'")
+        if edge.get("basis") == "research" and not edge.get("reference"):
+            errors.append(f"{prefix} Basis is research but there is no reference")
+
+    for state in sorted(states):
+        for target in counterparts:
+            routes = {m for s, m in seen if s == state and target not in moves.get(m, {}).get("not_for", [])}
+            if len(routes) < 2:
+                errors.append(f"[L2/{state}] Needs at least two moves for '{target}', has {len(routes)}")
+
+    for i, edge in enumerate(inter.get("feedback_move_to_state", [])):
+        prefix = f"[Inter/FeedbackM2S{i}]"
+        if edge.get("move") not in moves:
+            errors.append(f"{prefix} Unknown move '{edge.get('move')}'")
+        if edge.get("state") not in states:
+            errors.append(f"{prefix} State '{edge.get('state')}' not in Layer 2")
+        if edge.get("effect") not in VALID_MOVE_EFFECTS:
+            errors.append(f"{prefix} Invalid effect '{edge.get('effect')}'")
+        if edge.get("mode") != "longitudinal":
+            errors.append(f"{prefix} Feedback edge must have mode 'longitudinal'")
+        if edge.get("basis") not in VALID_BASIS:
+            errors.append(f"{prefix} Invalid basis '{edge.get('basis')}'")
+        if edge.get("basis") == "research" and not edge.get("reference"):
+            errors.append(f"{prefix} Basis is research but there is no reference")
+    return errors
+
+
+def validate_reach(graph, all_node_ids):
+    """Every drive leads somewhere, every state has a cause, and nothing loops until feedback is on."""
+    errors = []
+    inter = graph.get("inter_layer_edges", {})
+    activates = inter.get("drive_to_state", [])
+    for drive in sorted(all_node_ids["1"] - {e.get("drive") for e in activates}):
+        errors.append(f"[L1/{drive}] Leads to no state")
+    for state in sorted(all_node_ids["2"] - {e.get("state") for e in activates}):
+        errors.append(f"[L2/{state}] No drive activates it")
+
+    before = {}
+    def link(source, target):
+        before.setdefault(target, set()).add(source)
+    for e in activates:
+        link(("1", e.get("drive")), ("2", e.get("state")))
+    for e in inter.get("trait_to_state", []):
+        link(("3", e.get("trait")), ("2", e.get("state")))
+    for e in inter.get("state_to_behaviour", []):
+        link(("2", e.get("state")), ("4", e.get("behaviour")))
+    for e in inter.get("state_to_move", []):
+        link(("2", e.get("state")), ("move", e.get("move")))
+    for layer_id, layer in graph["layers"].items():
+        for e in layer["edges"]["intra_layer"]:
+            if e.get("relationship") in {"triggers", "suppresses", "potentiates", "inhibits", "escalates"}:
+                link((layer_id, e.get("source")), (layer_id, e.get("target")))
+    try:
+        list(TopologicalSorter(before).static_order())
+    except CycleError as error:
+        errors.append(f"[Graph] Loop without feedback edges: {error.args[1]}")
+
+    counts = graph["meta"].get("node_counts", {})
+    actual = {"drives": len(all_node_ids["1"]), "states": len(all_node_ids["2"]), "traits": len(all_node_ids["3"]),
+              "behaviours": len(all_node_ids["4"]), "moves": len(graph.get("moves", {}).get("nodes", {})),
+              "counterparts": len(graph.get("counterparts", {}).get("nodes", {}))}
+    if counts != actual:
+        errors.append(f"[Meta] node_counts {counts} should be {actual}")
+    return errors
+
+
 def validate_discard_register(register):
     errors = []
     for i, entry in enumerate(register):
@@ -215,6 +357,8 @@ def validate_graph(graph):
             results["passed"] = False
 
     inter_errors = validate_inter_layer_edges(graph, all_node_ids)
+    inter_errors += validate_counterparts(graph, all_node_ids)
+    inter_errors += validate_reach(graph, all_node_ids)
     inter_edge_count = count_inter_edges(graph.get("inter_layer_edges", {}))
     results["inter_layer"] = {
         "total_edges": inter_edge_count,
@@ -267,7 +411,7 @@ def print_results(results):
 
     il = results["inter_layer"]
     sym = "✓" if il["status"] == "PASS" else "✗"
-    print(f"\n{sym} Inter-layer edges ({il['total_edges']} total)")
+    print(f"\n{sym} Inter-layer edges, moves and counterparts ({il['total_edges']} edges)")
     for e in il["errors"]:
         print(f"  ERROR: {e}")
 

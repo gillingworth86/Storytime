@@ -42,6 +42,13 @@ Defines the valid connection types between layers, the rules governing them, and
 
 ---
 
+### Type 3b: EXPRESSES AS (State → Move) [added 0.3.0]
+**Direction:** Layer 2 → the six moves  
+**Meaning:** The same as Type 3, but for any counterpart. Type 3 names a detailed pattern used with a person or group. Type 3b gives the general move toward the self, the world, the unseen, a group or a person.  
+**Rules:** Each edge states its trait condition, which must come from the traits listed for that move. Each edge states its `basis`: `research` with a reference, or `judgement`. `research` supports the link from state to move, not the trait condition. The full table is in `counterpart_validation.md`.
+
+---
+
 ### Type 4: MODULATES (Trait → Behaviour)
 **Direction:** Layer 3 → Layer 4  
 **Meaning:** A trait shapes which behaviour a state produces, or amplifies/suppresses a behaviour's likelihood.  
@@ -60,6 +67,8 @@ Defines the valid connection types between layers, the rules governing them, and
 **Examples:** Acting confidently generates Pride; repeated Withdrawing deepens Loneliness; Vulnerability Disclosure met with acceptance reduces Anxiety.
 
 **Rule:** Feedback edges are typed distinctly and inactive in first-response analytical mode.
+
+**Added 0.3.0:** `feedback_move_to_state` does the same for moves, so acting alone can change how someone feels.
 
 ---
 
