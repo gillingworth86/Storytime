@@ -124,6 +124,17 @@ Drive source: SAF existential threat (death awareness activation)
 From discard register. TMT's core construct – the state activated when death awareness is heightened. Distinct activation profile: pushes toward meaning system reinforcement, legacy behaviour, in-group bonding, and out-group derogation.  
 **Verdict: Confirmed ✓**
 
+### Added in 0.3.0 [all provisional]
+
+| State | Drive source | Why it passes | Evidence |
+|---|---|---|---|
+| Futility | CMP, AUT, MEA, BOD deprivation | Differs from Anxiety, which still expects action to help | Maier & Seligman 2016 |
+| Relief | SAF, BOD satisfaction | Follows the end of a threat and pushes toward rest or thanks | Sweeny & Vohs 2012 |
+| Contentment | SAF, BEL, BOD, MEA satisfaction | Pushes toward keeping things as they are | Cordaro and colleagues 2024, summary only; still debated |
+| Craving | BOD, PLA deprivation; STA activation | An intrusive pull toward something that would satisfy a need | Judgement |
+
+Grief now covers the loss of a home, an ability, freedom or faith, as well as a person. References are in `counterpart_validation.md`.
+
 ---
 
 ## Discarded Candidates
@@ -133,13 +144,16 @@ From discard register. TMT's core construct – the state activated when death a
 | Humiliation | Derivable from Shame + public context; context is a prompt input not a node | Layer 4 context note |
 | Contempt | Primarily a behavioural expression (facial, social) rather than internal state | Layer 4: Behaviours |
 | Elation | Composite intensity variant of Pride + Excitement; fails parsimony | No placement – emergent from node combinations |
-| Satisfaction | Too diffuse; functions as absence of drive threat rather than distinct state | No placement – baseline condition |
+| Satisfaction | Too diffuse; functions as absence of drive threat rather than distinct state | No placement – baseline condition. Reviewed in 0.3.0: Contentment added |
+| Despair [0.3.0] | Derivable from Futility with Grief or Anxiety | Futility |
 
 ---
 
-## Final Layer 2 Node Set (20 nodes)
+## Final Layer 2 Node Set (24 nodes)
 
-Anxiety, Shame, Guilt, Loneliness, Anger, Grief, Curiosity, Awe, Envy, Jealousy, Flow, Boredom, Excitement, Vulnerability, Resentment, Inspiration, Pride, Defensiveness, Disgust, Mortality Salience
+Anxiety, Shame, Guilt, Loneliness, Anger, Grief, Curiosity, Awe, Envy, Jealousy, Flow, Boredom, Excitement, Vulnerability, Resentment, Inspiration, Pride, Defensiveness, Disgust, Mortality Salience, Futility*, Relief*, Contentment*, Craving*
+
+*Provisional.
 
 ---
 
@@ -195,3 +209,5 @@ Anxiety, Shame, Guilt, Loneliness, Anger, Grief, Curiosity, Awe, Envy, Jealousy,
 | Awe | Inspiration | TRN + MEA + CON co-activation produces both |
 | Guilt | Grief | Loss of relationship through own action activates both |
 | Pride | Excitement | Achievement + anticipation of further achievement |
+
+The ten edges added in 0.3.0 for Futility, Relief, Contentment and Craving are in `graph.json`. All are judgement.

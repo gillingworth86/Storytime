@@ -1,0 +1,202 @@
+{
+ "jekyll1": {
+  "target": "person",
+  "move": "learn",
+  "close": false
+ },
+ "jekyll2": {
+  "target": "person",
+  "move": "shape",
+  "close": false
+ },
+ "jekyll3": {
+  "target": "person",
+  "move": "join",
+  "close": true
+ },
+ "jekyll4": {
+  "target": "person",
+  "move": "shape",
+  "close": false
+ },
+ "jekyll5": {
+  "target": "person",
+  "move": "learn",
+  "close": false
+ },
+ "jekyll6": {
+  "target": "self",
+  "move": "shape",
+  "close": false
+ },
+ "jekyll7": {
+  "target": "self",
+  "move": "shape",
+  "close": false
+ },
+ "jekyll8": {
+  "target": "self",
+  "move": "shape",
+  "close": true
+ },
+ "oldman1": {
+  "target": "world",
+  "move": "shape",
+  "close": false
+ },
+ "oldman2": {
+  "target": "person",
+  "move": "hold",
+  "close": true
+ },
+ "oldman3": {
+  "target": "self",
+  "move": "shape",
+  "close": false
+ },
+ "oldman4": {
+  "target": "person",
+  "move": "shape",
+  "close": false
+ },
+ "oldman5": {
+  "target": "person",
+  "move": "shape",
+  "close": false
+ },
+ "oldman6": {
+  "target": "unseen",
+  "move": "join",
+  "close": true
+ },
+ "oldman7": {
+  "target": "group",
+  "move": "shape",
+  "close": false
+ },
+ "oldman8": {
+  "target": "person",
+  "move": "join",
+  "close": false
+ },
+ "antigone1": {
+  "target": "unseen",
+  "move": "join",
+  "close": false
+ },
+ "antigone2": {
+  "target": "person",
+  "move": "shape",
+  "close": false
+ },
+ "antigone3": {
+  "target": "person",
+  "move": "join",
+  "close": false
+ },
+ "antigone4": {
+  "target": "person",
+  "move": "shape",
+  "close": false
+ },
+ "antigone5": {
+  "target": "self",
+  "move": "hold",
+  "close": false
+ },
+ "antigone6": {
+  "target": "person",
+  "move": "shape",
+  "close": false
+ },
+ "antigone7": {
+  "target": "unseen",
+  "move": "adapt",
+  "close": false
+ },
+ "antigone8": {
+  "target": "self",
+  "move": "hold",
+  "close": false
+ },
+ "scarlet1": {
+  "target": "group",
+  "move": "shape",
+  "close": false
+ },
+ "scarlet2": {
+  "target": "person",
+  "move": "adapt",
+  "close": false
+ },
+ "scarlet3": {
+  "target": "group",
+  "move": "shape",
+  "close": false
+ },
+ "scarlet4": {
+  "target": "person",
+  "move": "learn",
+  "close": false
+ },
+ "scarlet5": {
+  "target": "group",
+  "move": "avoid",
+  "close": false
+ },
+ "scarlet6": {
+  "target": "person",
+  "move": "join",
+  "close": false
+ },
+ "scarlet7": {
+  "target": "self",
+  "move": "shape",
+  "close": true
+ },
+ "scarlet8": {
+  "target": "self",
+  "move": "hold",
+  "close": true
+ },
+ "wuthering1": {
+  "target": "person",
+  "move": "shape",
+  "close": true
+ },
+ "wuthering2": {
+  "target": "person",
+  "move": "avoid",
+  "close": false
+ },
+ "wuthering3": {
+  "target": "person",
+  "move": "shape",
+  "close": false
+ },
+ "wuthering4": {
+  "target": "person",
+  "move": "join",
+  "close": false
+ },
+ "wuthering5": {
+  "target": "unseen",
+  "move": "join",
+  "close": false
+ },
+ "wuthering6": {
+  "target": "person",
+  "move": "adapt",
+  "close": false
+ },
+ "wuthering7": {
+  "target": "person",
+  "move": "join",
+  "close": false
+ },
+ "wuthering8": {
+  "target": "unseen",
+  "move": "join",
+  "close": false
+ }
+}

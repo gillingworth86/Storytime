@@ -77,3 +77,26 @@ Tests 3 and 4 are repeated with the same marks on five new books, because the fi
 | Person | Wuthering Heights, Emily Brontë |
 
 There is no third round. If a mark is missed again, it is reported as missed.
+
+---
+
+## Round 2 results (graph 0.3.1)
+
+| # | Result | Met? |
+|---|---|---|
+| 1 | Crusoe still has an action for all 16 hard scenes. Four are "not explained" by his traits, none is out of character | Yes |
+| 2 | Every scene in both samples keeps its verdict. Two scenes in The Tide Ledger were re-coded because the old action did not describe what happens | Yes |
+| 3 | 1 of 40 scenes had no home. 7 of 40 were close calls, against a limit of 4 | **No** |
+| 4 | The two raters agreed with each other on 40 of 40 for both target and move. Each agreed with the mapper on 35 of 40 (88%) for target and 35 of 40 for move | Yes |
+| 5 | 98 of 98 contradictory solo actions flagged | Yes |
+| 6 | Not repeated. The prompt was changed after round 1 | Not repeated |
+| 7 | 2 of 28 scenes that are not turning points were judged out of character (7%) | Yes |
+| 8 | With traits reversed, 3 of 23 scenes were flagged as out of character. Another 16 became "not explained" and 4 stayed in character | **No** |
+
+**Reading these results**
+- Raters, mapper and rule-writer are all the same AI model. The perfect agreement between raters probably overstates how reliable the rules are. No person has rated anything.
+- Test 5 reverses exactly the traits a link depends on. Test 8 uses whole characters, which is closer to real use, and shows that a firm "out of character" is now rare.
+- "Not explained" is a softer signal and is common: 10 of the 28 scenes that are not turning points got it.
+- The scene with no home is Hester Prynne freely taking up her punishment again. Adapt is not allowed toward Self, so penance has no move.
+
+The mapped scenes and ratings are in `test_data/`.

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "0.3.0",
+    "version": "0.3.1",
     "status": "All layers complete. Counterparts and moves added, so behaviour is no longer assumed to be interpersonal. Tests in validation/counterpart_tests.md.",
     "principles": [
       "Parsimony",
@@ -50,19 +50,19 @@
       "self": {"order": 1, "name": "Self", "question": "Does the character know it as part of themselves: mind, body, illness, habits, past or own death?"},
       "world": {"order": 2, "name": "World", "question": "Is it something the character does not credit with a will or feelings: nature, places, objects, machines, work, information or chance?"},
       "unseen": {"order": 3, "name": "Unseen", "question": "Does it have a mind to them but cannot be met: God, fate or the dead?"},
-      "group": {"order": 4, "name": "Group", "question": "Is it people acting as a body, through rules, roles or numbers, with no one particular person doing it?"},
+      "group": {"order": 4, "name": "Group", "question": "Is it people acting as a body, through rules, roles or numbers, with no one particular person doing it, or two or more people acting together?"},
       "person": {"order": 5, "name": "Person", "question": "Is it anyone else, including an animal, ghost or machine they treat as someone?"}
     }
   },
   "moves": {
-    "description": "What the character does about it. Ask in order and stop at the first yes. A move applies to every counterpart unless listed in not_for.",
+    "description": "What the character does about it. Judge the action that most changes what happens next. Ask in order and stop at the first yes. A move applies to every counterpart unless listed in not_for.",
     "nodes": {
-      "avoid": {"order": 1, "name": "Avoid", "question": "Are they getting away from it, refusing it or keeping it out of mind?", "traits": ["low RSK", "low EMS", "low VLT", "low RSL", "low ASS", "low CSC", "low SIN", "low WRM", "high AGR"], "not_for": []},
-      "learn": {"order": 2, "name": "Learn", "question": "Are they finding out about it or trying to understand it?", "traits": ["high CRT", "high OPN", "high CTL"], "not_for": []},
+      "avoid": {"order": 1, "name": "Avoid", "question": "Are they getting away from it, hiding from it, keeping something from it, or keeping it out of mind? Openly refusing or standing up to it is Shape.", "traits": ["low RSK", "low EMS", "low VLT", "low RSL", "low ASS", "low CSC", "low SIN", "low WRM", "high AGR", "high RSK"], "not_for": []},
+      "learn": {"order": 2, "name": "Learn", "question": "Are they finding out about it or trying to understand it?", "traits": ["high CRT", "high OPN", "high CTL", "high SIN"], "not_for": []},
       "hold": {"order": 3, "name": "Hold", "question": "Are they bearing it, waiting or holding back, without trying to bring anything about?", "traits": ["high CSC", "high EMS", "high RSL", "high VLT", "high HUM", "high AGR", "low ASS", "low RSK"], "not_for": []},
       "adapt": {"order": 4, "name": "Adapt", "question": "Are they changing or submitting themselves to suit it?", "traits": ["high AGR", "high OPN", "high SIN", "high RSL", "high FAI", "low DOM"], "not_for": ["self"]},
       "join": {"order": 5, "name": "Join", "question": "Are they acting mainly for its good, or to be closer to it?", "traits": ["high WRM", "high EMP", "high SIN", "high EXT", "high VLT", "high AGR"], "not_for": []},
-      "shape": {"order": 6, "name": "Shape", "question": "Are they trying to change, use, make, stop or destroy it, whoever benefits?", "traits": ["high DOM", "high ASS", "high CTL", "high CSC", "high RSK", "high RSL", "high FAI", "low AGR"], "not_for": []}
+      "shape": {"order": 6, "name": "Shape", "question": "Are they trying to change, use, make, stop or destroy it, stand up to it, or go into it despite the danger, whoever benefits?", "traits": ["high DOM", "high ASS", "high CTL", "high CSC", "high RSK", "high RSL", "high FAI", "low AGR"], "not_for": []}
     }
   },
   "layers": {
@@ -384,7 +384,19 @@
       {"drive": "PLA", "state": "CRV", "sub_type": "deprivation"},
       {"drive": "BOD", "state": "ANX", "sub_type": "threat"},
       {"drive": "BOD", "state": "MOR", "sub_type": "existential_threat"},
-      {"drive": "BOD", "state": "FUT", "sub_type": "deprivation"}
+      {"drive": "BOD", "state": "FUT", "sub_type": "deprivation"},
+      {"drive": "BEL", "state": "ANG", "sub_type": "violation"},
+      {"drive": "BEL", "state": "RES", "sub_type": "violation"},
+      {"drive": "BEL", "state": "GRI", "sub_type": "violation"},
+      {"drive": "BEL", "state": "DIS", "sub_type": "violation"},
+      {"drive": "CON", "state": "ANX", "sub_type": "threat"},
+      {"drive": "CON", "state": "ANG", "sub_type": "threat"},
+      {"drive": "STA", "state": "EXC", "sub_type": "activation"},
+      {"drive": "STA", "state": "CRV", "sub_type": "activation"},
+      {"drive": "STA", "state": "ENV", "sub_type": "activation"},
+      {"drive": "STA", "state": "ANG", "sub_type": "threat"},
+      {"drive": "MEA", "state": "ANG", "sub_type": "violation"},
+      {"drive": "MEA", "state": "DIS", "sub_type": "violation"}
     ],
     "trait_to_state": [
       {"trait": "EMS", "state": "ANX", "sub_type": "lowers_threshold", "direction": "low trait value"},
@@ -492,7 +504,8 @@
       {"state": "ANX", "move": "learn", "trait_condition": "high CRT or high CTL", "toward": "find out what the threat is", "basis": "judgement"},
       {"state": "ANX", "move": "hold", "trait_condition": "high EMS or low ASS", "toward": "stay still and wait for it to pass", "basis": "judgement"},
       {"state": "ANX", "move": "adapt", "trait_condition": "high AGR or low DOM", "toward": "give the threat what it wants", "basis": "judgement"},
-      {"state": "ANX", "move": "shape", "trait_condition": "high CTL or high DOM or high CSC", "toward": "get control of the threat", "basis": "judgement"},
+      {"state": "ANX", "move": "join", "trait_condition": "high WRM or high AGR or high EMP", "toward": "stay close to someone, or protect them", "basis": "judgement"},
+      {"state": "ANX", "move": "shape", "trait_condition": "high CTL or high DOM or high CSC or high RSK", "toward": "get control of the threat, or face it", "basis": "judgement"},
       {"state": "SHA", "move": "avoid", "trait_condition": "low VLT or low RSL", "toward": "hide the fault", "basis": "judgement"},
       {"state": "SHA", "move": "learn", "trait_condition": "high OPN or high CRT", "toward": "look at what they did wrong", "basis": "judgement"},
       {"state": "SHA", "move": "hold", "trait_condition": "low ASS", "toward": "take it in silence", "basis": "judgement"},
@@ -500,6 +513,7 @@
       {"state": "SHA", "move": "join", "trait_condition": "high SIN + high VLT", "toward": "be seen as they are", "basis": "judgement"},
       {"state": "SHA", "move": "shape", "trait_condition": "high DOM or low AGR", "toward": "turn shame into attack or proof", "basis": "judgement"},
       {"state": "GUI", "move": "avoid", "trait_condition": "low CSC or low SIN", "toward": "not think about the harm", "basis": "judgement"},
+      {"state": "GUI", "move": "learn", "trait_condition": "high SIN or high CRT", "toward": "find out how much harm was done", "basis": "judgement"},
       {"state": "GUI", "move": "hold", "trait_condition": "low ASS", "toward": "carry it without speaking", "basis": "judgement"},
       {"state": "GUI", "move": "adapt", "trait_condition": "high SIN or high FAI", "toward": "own up and accept the cost", "basis": "judgement"},
       {"state": "GUI", "move": "join", "trait_condition": "high EMP or high WRM", "toward": "make it up to whoever was hurt", "basis": "judgement"},
@@ -538,7 +552,7 @@
       {"state": "FLO", "move": "learn", "trait_condition": "high CRT or high OPN", "toward": "go deeper", "basis": "judgement"},
       {"state": "FLO", "move": "join", "trait_condition": "high WRM or high AGR", "toward": "do it with or for others", "basis": "judgement"},
       {"state": "FLO", "move": "shape", "trait_condition": "trait_invariant", "toward": "keep working at it", "basis": "judgement"},
-      {"state": "BOR", "move": "avoid", "trait_condition": "low CSC or low WRM", "toward": "walk away from what they have", "basis": "judgement"},
+      {"state": "BOR", "move": "avoid", "trait_condition": "low CSC or low WRM or high RSK", "toward": "walk away from what they have", "basis": "judgement"},
       {"state": "BOR", "move": "learn", "trait_condition": "high CRT or high OPN", "toward": "look for something new", "basis": "judgement"},
       {"state": "BOR", "move": "hold", "trait_condition": "high CSC or high AGR", "toward": "put up with it", "basis": "judgement"},
       {"state": "BOR", "move": "shape", "trait_condition": "high RSK or low AGR", "toward": "stir things up", "basis": "judgement"},
@@ -551,7 +565,7 @@
       {"state": "VUL", "move": "adapt", "trait_condition": "high AGR or low DOM", "toward": "rely on someone stronger", "basis": "judgement"},
       {"state": "VUL", "move": "join", "trait_condition": "high SIN + high VLT", "toward": "let someone in", "basis": "judgement"},
       {"state": "VUL", "move": "shape", "trait_condition": "high CTL or high CSC", "toward": "build protection", "basis": "judgement"},
-      {"state": "RES", "move": "avoid", "trait_condition": "low ASS or low WRM", "toward": "cut them off quietly", "basis": "judgement"},
+      {"state": "RES", "move": "avoid", "trait_condition": "low ASS or low WRM or high RSK", "toward": "cut them off, or escape", "basis": "judgement"},
       {"state": "RES", "move": "hold", "trait_condition": "high AGR or low ASS", "toward": "go on bearing it", "basis": "judgement"},
       {"state": "RES", "move": "shape", "trait_condition": "high FAI or low AGR or high ASS", "toward": "resist or get even", "basis": "judgement"},
       {"state": "INS", "move": "learn", "trait_condition": "high CRT or high OPN", "toward": "study it", "basis": "judgement"},
@@ -568,7 +582,7 @@
       {"state": "DIS", "move": "learn", "trait_condition": "high CRT", "toward": "look closer all the same", "basis": "judgement"},
       {"state": "DIS", "move": "hold", "trait_condition": "high EMS or high CSC", "toward": "keep it to themselves", "basis": "judgement"},
       {"state": "DIS", "move": "shape", "trait_condition": "high FAI or high DOM", "toward": "stamp it out", "basis": "judgement"},
-      {"state": "MOR", "move": "avoid", "trait_condition": "low VLT or low EMS", "toward": "not think about death", "basis": "judgement"},
+      {"state": "MOR", "move": "avoid", "trait_condition": "low VLT or low EMS or low RSK", "toward": "get out of danger, or not think about death", "basis": "judgement"},
       {"state": "MOR", "move": "learn", "trait_condition": "high OPN or high CRT", "toward": "look for what it means", "basis": "judgement"},
       {"state": "MOR", "move": "hold", "trait_condition": "high EMS or high VLT", "toward": "face it quietly", "basis": "judgement"},
       {"state": "MOR", "move": "adapt", "trait_condition": "high SIN or high AGR", "toward": "repent or change how they live", "basis": "judgement"},
@@ -579,7 +593,7 @@
       {"state": "FUT", "move": "hold", "trait_condition": "trait_invariant", "toward": "stop trying", "basis": "research", "reference": "Maier & Seligman 2016, PMID 27337390"},
       {"state": "FUT", "move": "adapt", "trait_condition": "high OPN or high AGR", "toward": "make peace with it", "basis": "judgement"},
       {"state": "FUT", "move": "shape", "trait_condition": "high RSL or low AGR", "toward": "defy it anyway", "basis": "judgement"},
-      {"state": "REL", "move": "avoid", "trait_condition": "low CSC", "toward": "drop the promises made in fear", "basis": "judgement"},
+      {"state": "REL", "move": "avoid", "trait_condition": "low CSC or high RSK", "toward": "leave it behind, or drop the promises made in fear", "basis": "judgement"},
       {"state": "REL", "move": "learn", "trait_condition": "high OPN or high CRT", "toward": "work out how to avoid it next time", "basis": "research", "reference": "Sweeny & Vohs 2012, PMID 22477104"},
       {"state": "REL", "move": "hold", "trait_condition": "trait_invariant", "toward": "stop and rest", "basis": "judgement"},
       {"state": "REL", "move": "join", "trait_condition": "high WRM or high SIN", "toward": "give thanks", "basis": "judgement"},

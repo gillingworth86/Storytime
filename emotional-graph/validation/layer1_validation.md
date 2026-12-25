@@ -100,6 +100,11 @@ Structural stress-test of the 9 candidate drive nodes and key intra-layer edges 
 - Feedback relationship with meaning: contribution generates meaning longitudinally (feedback edge) rather than requiring meaning as a precondition - this is what makes it appear derivable when it is mechanistically distinct.
 - **Verdict: Moderately supported. Closest call in the set. Irreducibility case rests primarily on the clinical evidence and the SDT extension research. Included on that basis.**
 
+### BODY [added 0.3.0]
+- The need for food, water, rest, warmth and relief from pain. Its universality is not in doubt.
+- Irreducibility test: a starving or exhausted person will accept danger to meet the need, so it is not derivable from Safety.
+- **Verdict: Provisional. Its place in this graph is judgement and needs integration testing against Safety.**
+
 ---
 
 ## Check 2: Edge Validation
@@ -164,12 +169,13 @@ Drives identified in established frameworks not currently in our node set:
 | Novelty | Moderate | Provisional confirmed |
 | Transcendence | Moderate | Provisional confirmed |
 | Contribution/Beneficence | Moderate | Confirmed, closest call in set |
+| Body [0.3.0] | Strong for universality; judgement for its place here | Provisional |
 
 ---
 
-## Final Layer 1 Node Set (10 nodes)
+## Final Layer 1 Node Set (12 nodes)
 
-Belonging, Status, Safety, Autonomy, Meaning, Competence, Recognition, Play, Novelty*, Transcendence*, Contribution
+Belonging, Status, Safety, Autonomy, Meaning, Competence, Recognition, Play, Novelty*, Transcendence*, Contribution, Body*
 
 *Provisional – weakest universality/irreducibility case; flag for integration testing.
 
@@ -189,6 +195,8 @@ Belonging, Status, Safety, Autonomy, Meaning, Competence, Recognition, Play, Nov
 | **PLA** | | | | | | | | - | ✓ | ✓ |
 | **NOV** | | | | | | | | | - | ✓ |
 | **CON** | ✓ | ~ | ✗ | ✓ | ✓ | ✓ | ✓ | · | · | ✓ |
+
+Body (0.3.0) is not in the table: Safety ~, Meaning ✗, Competence ✓.
 
 CON = Contribution/Beneficence | COM = Competence | TRN = Transcendence
 ✓ Complementarity | ✗ Conflict | ~ Context-dependent | · Neutral

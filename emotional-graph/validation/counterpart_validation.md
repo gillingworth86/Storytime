@@ -1,6 +1,6 @@
 # Counterparts and Moves – Schema Definition and Validation
 
-Added in version 0.3.0.
+Added in version 0.3.0, revised in 0.3.1 after the first round of tests.
 
 ## Why
 
@@ -17,21 +17,23 @@ Judged by how the character treats it. Ask in order and stop at the first yes.
 | 1 | **Self** | Does the character know it as part of themselves: mind, body, illness, habits, past or own death? |
 | 2 | **World** | Is it something the character does not credit with a will or feelings: nature, places, objects, machines, work, information or chance? |
 | 3 | **Unseen** | Does it have a mind to them but cannot be met: God, fate or the dead? |
-| 4 | **Group** | Is it people acting as a body, through rules, roles or numbers, with no one particular person doing it? |
+| 4 | **Group** | Is it people acting as a body, through rules, roles or numbers, with no one particular person doing it, or two or more people acting together? |
 | 5 | **Person** | Is it anyone else, including an animal, ghost or machine they treat as someone? |
 
 Used in three roles: **source** (what puts the pressure on), **target** (what they act on) and **beneficiary** (who it is for, if not themselves).
 
 ## Moves: what the character does about it
 
+Judge the action that most changes what happens next.
+
 | Order | Move | Question | Traits that suit it |
 |---|---|---|---|
-| 1 | **Avoid** | Are they getting away from it, refusing it or keeping it out of mind? | low RSK, low EMS, low VLT, low RSL, low ASS, low CSC, low SIN, low WRM, high AGR |
-| 2 | **Learn** | Are they finding out about it or trying to understand it? | high CRT, high OPN, high CTL |
+| 1 | **Avoid** | Are they getting away from it, hiding from it, keeping something from it, or keeping it out of mind? Openly refusing or standing up to it is Shape. | low RSK, low EMS, low VLT, low RSL, low ASS, low CSC, low SIN, low WRM, high AGR, high RSK |
+| 2 | **Learn** | Are they finding out about it or trying to understand it? | high CRT, high OPN, high CTL, high SIN |
 | 3 | **Hold** | Are they bearing it, waiting or holding back, without trying to bring anything about? | high CSC, high EMS, high RSL, high VLT, high HUM, high AGR, low ASS, low RSK |
 | 4 | **Adapt** | Are they changing or submitting themselves to suit it? | high AGR, high OPN, high SIN, high RSL, high FAI, low DOM |
 | 5 | **Join** | Are they acting mainly for its good, or to be closer to it? | high WRM, high EMP, high SIN, high EXT, high VLT, high AGR |
-| 6 | **Shape** | Are they trying to change, use, make, stop or destroy it, whoever benefits? | high DOM, high ASS, high CTL, high CSC, high RSK, high RSL, high FAI, low AGR |
+| 6 | **Shape** | Are they trying to change, use, make, stop or destroy it, stand up to it, or go into it despite the danger, whoever benefits? | high DOM, high ASS, high CTL, high CSC, high RSK, high RSL, high FAI, low AGR |
 
 Adapt does not apply to Self: changing yourself to suit yourself is Shape.
 
@@ -79,7 +81,7 @@ All five are provisional. **Despair** was considered and left out, because Futil
 
 ## State to move links
 
-104 links. 6 are supported by research and the rest are judgement. Research supports the link from state to move, not the trait condition.
+106 links. 6 are supported by research and the rest are judgement. Research supports the link from state to move, not the trait condition.
 
 | State | Move | In character for | Toward | Basis |
 |---|---|---|---|---|
@@ -87,7 +89,8 @@ All five are provisional. **Despair** was considered and left out, because Futil
 | Anxiety | Learn | high CRT or high CTL | find out what the threat is | judgement |
 | Anxiety | Hold | high EMS or low ASS | stay still and wait for it to pass | judgement |
 | Anxiety | Adapt | high AGR or low DOM | give the threat what it wants | judgement |
-| Anxiety | Shape | high CTL or high DOM or high CSC | get control of the threat | judgement |
+| Anxiety | Join | high WRM or high AGR or high EMP | stay close to someone, or protect them | judgement |
+| Anxiety | Shape | high CTL or high DOM or high CSC or high RSK | get control of the threat, or face it | judgement |
 | Shame | Avoid | low VLT or low RSL | hide the fault | judgement |
 | Shame | Learn | high OPN or high CRT | look at what they did wrong | judgement |
 | Shame | Hold | low ASS | take it in silence | judgement |
@@ -95,6 +98,7 @@ All five are provisional. **Despair** was considered and left out, because Futil
 | Shame | Join | high SIN + high VLT | be seen as they are | judgement |
 | Shame | Shape | high DOM or low AGR | turn shame into attack or proof | judgement |
 | Guilt | Avoid | low CSC or low SIN | not think about the harm | judgement |
+| Guilt | Learn | high SIN or high CRT | find out how much harm was done | judgement |
 | Guilt | Hold | low ASS | carry it without speaking | judgement |
 | Guilt | Adapt | high SIN or high FAI | own up and accept the cost | judgement |
 | Guilt | Join | high EMP or high WRM | make it up to whoever was hurt | judgement |
@@ -133,7 +137,7 @@ All five are provisional. **Despair** was considered and left out, because Futil
 | Flow | Learn | high CRT or high OPN | go deeper | judgement |
 | Flow | Join | high WRM or high AGR | do it with or for others | judgement |
 | Flow | Shape | anyone | keep working at it | judgement |
-| Boredom | Avoid | low CSC or low WRM | walk away from what they have | judgement |
+| Boredom | Avoid | low CSC or low WRM or high RSK | walk away from what they have | judgement |
 | Boredom | Learn | high CRT or high OPN | look for something new | judgement |
 | Boredom | Hold | high CSC or high AGR | put up with it | judgement |
 | Boredom | Shape | high RSK or low AGR | stir things up | judgement |
@@ -146,7 +150,7 @@ All five are provisional. **Despair** was considered and left out, because Futil
 | Vulnerability | Adapt | high AGR or low DOM | rely on someone stronger | judgement |
 | Vulnerability | Join | high SIN + high VLT | let someone in | judgement |
 | Vulnerability | Shape | high CTL or high CSC | build protection | judgement |
-| Resentment | Avoid | low ASS or low WRM | cut them off quietly | judgement |
+| Resentment | Avoid | low ASS or low WRM or high RSK | cut them off, or escape | judgement |
 | Resentment | Hold | high AGR or low ASS | go on bearing it | judgement |
 | Resentment | Shape | high FAI or low AGR or high ASS | resist or get even | judgement |
 | Inspiration | Learn | high CRT or high OPN | study it | judgement |
@@ -163,7 +167,7 @@ All five are provisional. **Despair** was considered and left out, because Futil
 | Disgust | Learn | high CRT | look closer all the same | judgement |
 | Disgust | Hold | high EMS or high CSC | keep it to themselves | judgement |
 | Disgust | Shape | high FAI or high DOM | stamp it out | judgement |
-| Mortality Salience | Avoid | low VLT or low EMS | not think about death | judgement |
+| Mortality Salience | Avoid | low VLT or low EMS or low RSK | get out of danger, or not think about death | judgement |
 | Mortality Salience | Learn | high OPN or high CRT | look for what it means | judgement |
 | Mortality Salience | Hold | high EMS or high VLT | face it quietly | judgement |
 | Mortality Salience | Adapt | high SIN or high AGR | repent or change how they live | judgement |
@@ -174,7 +178,7 @@ All five are provisional. **Despair** was considered and left out, because Futil
 | Futility | Hold | anyone | stop trying | research |
 | Futility | Adapt | high OPN or high AGR | make peace with it | judgement |
 | Futility | Shape | high RSL or low AGR | defy it anyway | judgement |
-| Relief | Avoid | low CSC | drop the promises made in fear | judgement |
+| Relief | Avoid | low CSC or high RSK | leave it behind, or drop the promises made in fear | judgement |
 | Relief | Learn | high OPN or high CRT | work out how to avoid it next time | research |
 | Relief | Hold | anyone | stop and rest | judgement |
 | Relief | Join | high WRM or high SIN | give thanks | judgement |
@@ -209,6 +213,36 @@ All five are provisional. **Despair** was considered and left out, because Futil
 - Sweeny & Vohs 2012, PMID 22477104. Abstract read.
 - Skinner, Edge, Altman & Sherwood 2003, PMID 12696840. Recommends grouping ways of coping by type of action. Abstract read.
 - Rothbaum, Weisz & Snyder 1982. Separates changing the world from changing yourself, which matches Shape and Adapt. Read in summary only.
+
+## Pressures added in 0.3.1
+
+| Pressure | Leads to |
+|---|---|
+| Betrayal by someone trusted (Belonging, violation) | Anger, Resentment, Grief, Disgust |
+| Someone they care about is in danger (Contribution, threat) | Anxiety, Anger |
+| A chance to get ahead (Status, activation) | Excitement, Craving, Envy |
+| Something they believe in is trampled on (Meaning, violation) | Anger, Disgust |
+| Their standing is at risk (Status, threat) | Anger, added to the existing links |
+
+All are judgement.
+
+## Reading a verdict
+
+| Verdict | Meaning |
+|---|---|
+| In character | The character has a trait that suits the action |
+| Not explained | Their traits say nothing that rules it in or out |
+| Out of character | Every trait route to the action is contradicted, or the feeling does not lead to it |
+
+Version 0.3.0 treated "not explained" as out of character. That flagged over half the scenes in five classic novels and plays.
+
+## Known gaps, not fixed
+
+- Owning guilt has no proper move. Confession falls under Join, and penance fits nothing.
+- Anger has no link to Join or Learn, so burying a brother in defiance or investigating an enemy is flagged.
+- One scene holds one action, one target and one beneficiary. Scenes that do two things lose one of them.
+- No pressure covers cruelty for pleasure, triumph over an enemy, losing something hard won, or dreading a loss before it happens.
+- No state covers hope.
 
 ## Test results
 

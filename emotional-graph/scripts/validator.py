@@ -251,6 +251,10 @@ def validate_counterparts(graph, all_node_ids):
         for term in condition_terms(edge.get("trait_condition", "")):
             if term not in moves.get(move, {}).get("traits", []):
                 errors.append(f"{prefix} '{term}' is not a trait that suits '{move}'")
+        options = {option.strip() for option in edge.get("trait_condition", "").split(" or ")}
+        for option in options:
+            if option.startswith("high ") and "low " + option[5:] in options:
+                errors.append(f"{prefix} '{edge['trait_condition']}' is true of almost anyone; use trait_invariant")
         if edge.get("basis") not in VALID_BASIS:
             errors.append(f"{prefix} Invalid basis '{edge.get('basis')}'")
         if edge.get("basis") == "research" and not edge.get("reference"):
