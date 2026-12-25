@@ -36,3 +36,44 @@ One led by each kind of counterpart. None was used to design the change.
 | Unseen | Oedipus Rex, Sophocles |
 | Group | An Enemy of the People, Henrik Ibsen |
 | Person | Emma, Jane Austen |
+
+---
+
+## Round 1 results (graph 0.3.0)
+
+| # | Result | Met? |
+|---|---|---|
+| 1 | All 16 hard scenes in Crusoe have an action, coded by a separate Claude | Yes |
+| 2 | With their original codes, all scenes in both samples keep their verdicts | Yes |
+| 3 | 1 of 40 scenes had no home. 21 of 40 were close calls, against a limit of 4 | **No** |
+| 4 | Not run, because test 3 failed and the rules had to change | Not run |
+| 5 | 96 of 96 contradictory solo actions flagged | Yes |
+| 6 | One scene has a social action with nobody present: a letter to a neighbour who is absent | **No, as worded** |
+
+**A problem no mark covered:** 22 of the 40 book scenes were judged out of character. Of the 23 scenes that did not match a link, only 3 contradicted the character's traits. In 15 the traits said nothing either way, and 5 used a detailed action with no link from that feeling.
+
+**What strained:**
+- Avoid included refusing, so standing up to someone sat between avoid and shape.
+- Avoid was only in character for timid people, so escaping slavery counted against a bold character.
+- No move covered facing a danger by going into it.
+- No pressure covered ambition, betrayal, or danger to someone the character loves.
+- Scenes with two actions had no rule for which to record.
+
+## Round 2, set before the rules are changed
+
+Tests 3 and 4 are repeated with the same marks on five new books, because the first five have now been used to change the rules. Test 5 is repeated in full. Two marks are added.
+
+| # | Test | Pass mark |
+|---|---|---|
+| 7 | False alarms on the new books | At most 1 in 10 scenes that are not turning points are judged out of character |
+| 8 | The check still discriminates | With traits reversed, at least half of the scenes that were judged in character on the new books are flagged |
+
+| Kind | Book |
+|---|---|
+| Self | Strange Case of Dr Jekyll and Mr Hyde, Robert Louis Stevenson |
+| World | The Old Man and the Sea, Ernest Hemingway |
+| Unseen | Antigone, Sophocles |
+| Group | The Scarlet Letter, Nathaniel Hawthorne |
+| Person | Wuthering Heights, Emily Brontë |
+
+There is no third round. If a mark is missed again, it is reported as missed.
